@@ -212,7 +212,7 @@ h2, h3 { margin: 0; }
 .intro-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 64px; align-items: center; }
 .intro-role { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-bright); margin: 22px 0 18px; }
 .intro-lede { font-size: clamp(18px, 1.7vw, 23px); color: var(--soft); max-width: 58ch; margin: 0; }
-.intro-lede a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.intro-lede a, .track-text a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .intro-lede strong { color: var(--text); font-weight: 600; }
 .intro-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
