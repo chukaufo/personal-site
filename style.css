@@ -741,3 +741,32 @@ footer a { color: var(--muted); }
 @media (max-width: 600px) {
   .intro-role { white-space: nowrap; overflow: hidden; letter-spacing: 0.02em; font-size: min(13px, calc((100vw - 40px) / 38)); }
 }
+
+/* intro: short paragraphs instead of one block */
+.intro-lede + .intro-lede { margin-top: 0.9em; }
+
+/* live audio & A/V: an icon in the track-row art slot */
+.tr-art--icon { display: grid; place-items: center; color: var(--accent-bright); }
+.tr-art--icon svg { width: 55%; height: 55%; }
+
+/* early work now lives inside More about me */
+.early-work { margin-top: 64px; }
+.early-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font: 700 24px var(--font-head); margin: 0 0 28px; }
+.early-head span { font: 400 12px var(--font-mono); letter-spacing: 0.06em; color: var(--muted); }
+.r-short { display: none; }
+
+/* tablets and phones: the three records stay in one row */
+@media (max-width: 980px) {
+  .crate { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 600px) {
+  .crate { gap: 10px; }
+  .record-info { margin-top: 10px; }
+  .record-info h3 { font-size: 14px; }
+  .r-side { font-size: 9px; }
+  .r-stack { font-size: 9px; margin-bottom: 6px; }
+  .record-info p:last-child { font-size: 11px; line-height: 1.4; }
+  .r-long { display: none; }
+  .r-short { display: inline; }
+  .record:hover .vinyl, .record:focus-visible .vinyl { transform: translateX(18%) rotate(140deg); }
+}
