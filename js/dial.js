@@ -6,9 +6,10 @@
   const dial = document.getElementById('dial');
   const scopeWrap = document.getElementById('scope-wrap');
   const scope = document.getElementById('scope');
-  if (!UFO || !UFO.signal || !deck || !dialWrap || !dial || !scopeWrap || !scope) return;
-  const dctx = dial.getContext('2d');
-  const sctx = scope.getContext('2d');
+  if (!UFO || !UFO.signal) return;
+  const hasDeck = !!(deck && dialWrap && dial && scopeWrap && scope); // big dial is optional, the strip is not
+  const dctx = hasDeck ? dial.getContext('2d') : null;
+  const sctx = hasDeck ? scope.getContext('2d') : null;
   const markersEl = document.getElementById('markers');
   const tip = document.getElementById('dial-tip');
   const deckFreq = document.getElementById('deck-time');
@@ -200,8 +201,8 @@
     return [w, h];
   }
   function resize() {
-    [dw, dh] = fit(dial, dctx, dialWrap);
-    [sw, sh] = fit(scope, sctx, scopeWrap);
+    if (hasDeck) [dw, dh] = fit(dial, dctx, dialWrap);
+    if (hasDeck) [sw, sh] = fit(scope, sctx, scopeWrap);
     if (miniWrap && mctx) [mw, mh] = fit(miniCanvas, mctx, miniWrap);
     placeMarkers();
     draw();
@@ -212,6 +213,7 @@
     const frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     window.scrollTo({ top: frac * UFO.maxScroll(), behavior: UFO.reduced ? 'auto' : 'smooth' });
   }
+  if (hasDeck) {
   dialWrap.addEventListener('click', function (e) { if (!e.target.closest('.marker')) tuneTo(dialWrap, e); });
   dialWrap.addEventListener('mousemove', function (e) {
     const r = dialWrap.getBoundingClientRect();
@@ -221,6 +223,7 @@
     draw();
   });
   dialWrap.addEventListener('mouseleave', function () { hoverX = -1; dialWrap.classList.remove('hovering'); draw(); });
+  }
 
   // station list: built from the nav links, opened from the strip
   function setOpen(open) {
@@ -242,25 +245,17 @@
 
   if (mini && miniWrap) {
     miniWrap.addEventListener('click', function (e) { tuneTo(miniWrap, e); });
-    const navH = parseInt(css.getPropertyValue('--nav-h'), 10) || 64;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          miniOn = !en.isIntersecting && en.boundingClientRect.top < window.innerHeight / 2;
-          mini.classList.toggle('show', miniOn);
-          if (!miniOn) setOpen(false);
-          draw();
-        });
-      }, { rootMargin: '-' + navH + 'px 0px 0px 0px' }).observe(deck);
-    }
+    // the strip stays up for good now (the big dial is gone)
+    miniOn = true;
+    mini.classList.add('show');
   }
 
-  if ('IntersectionObserver' in window) {
+  if (hasDeck && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { onScreen = en.isIntersecting; setRunning(onScreen); });
     }).observe(scopeWrap);
   }
-  document.addEventListener('visibilitychange', function () { setRunning(onScreen); });
+  if (hasDeck) document.addEventListener('visibilitychange', function () { setRunning(onScreen); });
 
   let queued = false;
   window.addEventListener('scroll', function () {
@@ -279,5 +274,5 @@
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   resize();
-  setRunning(true);
+  if (hasDeck) setRunning(true);
 })();
