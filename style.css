@@ -726,11 +726,13 @@ footer a { color: var(--muted); }
 .glitch-in main, .glitch-in #nav { animation: pageIn 0.45s steps(5); }
 @keyframes pageIn { 0% { transform: translateX(8px); opacity: 0.6; } 40% { transform: translateX(-6px); opacity: 1; } 70% { transform: translateX(3px); } 100% { transform: none; } }
 
-/* phones: photo first, smaller, so your face and the first lines both fit the first screen */
+/* phones: photo first as a wide crop across the text column, so the edges line up and your face and first lines fit the first screen */
 @media (max-width: 980px) {
   .intro-grid .cover { order: -1; }
 }
 @media (max-width: 600px) {
   .intro-grid { gap: 28px; }
-  .intro-grid .cover { max-width: 48vw; }
+  .intro-grid .cover { max-width: none; width: 100%; }
+  .intro-grid .cover-art { aspect-ratio: 16 / 10; height: auto; }
+  .intro-grid .cover-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
 }
