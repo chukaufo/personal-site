@@ -731,7 +731,7 @@ footer a { color: var(--muted); }
   .intro-grid .cover { order: -1; }
 }
 @media (max-width: 600px) {
-  .intro-grid { gap: 28px; }
+  .intro-grid { gap: 44px; } /* clearly bigger than the gap under the location, so it groups with the text, not the photo */
   .intro-grid .cover { max-width: none; width: 100%; }
   .intro-grid .cover-art { aspect-ratio: 16 / 10; height: auto; }
   .intro-grid .cover-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
