@@ -38,12 +38,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Turret+Road:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/glitch.css?v=6" />
-  <link rel="stylesheet" href="style.css?v=45" />
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css?v=50" />
+  <script>document.documentElement.classList.add('js');try{if(!location.hash&&!sessionStorage.getItem('ufo-seen'))document.documentElement.classList.add('booting');}catch(e){}</script>
 </head>
 <body data-mix="all">
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-core">
+      <p class="loader-logo" data-text="CHUKAUFO">CHUKAUFO</p>
+      <div class="loader-bar"><i id="loader-fill"></i></div>
+      <p class="loader-label"><span id="loader-state">Loading</span><span id="loader-pct">0%</span></p>
+    </div>
+  </div>
 
   <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
   <a class="skip" href="#intro">Skip to content</a>
 
   <nav id="nav">
@@ -51,14 +59,14 @@
       <h1 class="glitch-logo" data-text="CHUKAUFO">CHUKAUFO</h1>
     </div>
     <div class="nav-links">
-      <a href="#intro"><i class="nl-dot nd-mercury" aria-hidden="true"></i><span class="nl-name">Intro</span></a>
-      <a href="#mix"><i class="nl-dot nd-venus" aria-hidden="true"></i><span class="nl-name">Who's listening</span></a>
-      <a href="#uforiya"><i class="nl-dot nd-earth" aria-hidden="true"></i><span class="nl-name">Uforiya</span></a>
-      <a href="#events"><i class="nl-dot nd-mars" aria-hidden="true"></i><span class="nl-name">Events</span></a>
-      <a href="#sample-organizer"><i class="nl-dot nd-jupiter" aria-hidden="true"></i><span class="nl-name">Sample Organizer</span></a>
-      <a href="#about"><i class="nl-dot nd-saturn" aria-hidden="true"></i><span class="nl-name">About</span></a>
-      <a href="#projects"><i class="nl-dot nd-uranus" aria-hidden="true"></i><span class="nl-name">Early work</span></a>
-      <a href="#contact"><i class="nl-dot nd-neptune" aria-hidden="true"></i><span class="nl-name">Contact</span></a>
+      <a href="#intro" class="nav-hide"><span class="nl-name">Intro</span></a>
+      <a href="#mix" class="nav-hide"><span class="nl-name">Who's listening</span></a>
+      <a href="#uforiya"><span class="nl-name">Uforiya</span></a>
+      <a href="#events"><span class="nl-name">Events</span></a>
+      <a href="#sample-organizer"><span class="nl-name">Sample Organizer</span></a>
+      <a href="#about"><span class="nl-name">About</span></a>
+      <a href="#projects" class="nav-hide"><span class="nl-name">Early work</span></a>
+      <a href="#contact"><span class="nl-name">Contact</span></a>
     </div>
     <div class="transport">
       <button class="t-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on">
@@ -84,7 +92,7 @@
       <div class="wrap">
         <div class="intro-grid">
           <div class="intro-copy reveal">
-            <p class="eyebrow">// Toronto, Ontario · Session 2026</p>
+            <p class="eyebrow">// Toronto, Ontario</p>
             <p class="intro-role">Audio software engineer · Audio technician · Music producer</p>
             <p class="intro-lede">I'm <strong>Chuka Uwefoh</strong>, and I'm building <a href="#uforiya">Uforiya</a>, a creative ecosystem for musicians. It starts with a workspace for your unreleased tracks, with every version, stem and collaborator in one place, and grows into the tools artists and producers use to make the music itself, like the <a href="#sample-organizer">Sample Organizer</a>, a free desktop app that clears duplicate samples out of drum kits. Main One Studios ran <a href="#events">their 12th music camp</a> on Uforiya. I've also set up, operated and maintained audio equipment across 130+ rooms.</p>
             <div class="intro-cta">
@@ -114,30 +122,44 @@
       </div>
     </header>
 
-    <!-- THE SUN: every planet is a section of this page -->
-    <section class="system" id="sun" aria-label="Map of this page">
-      <div class="system-copy">
-        <p class="eyebrow">// The map</p>
-        <p class="system-hint"><span class="hint-wide">Every planet is a section. Tap one to explore, drag to turn.</span><span class="hint-phone">Tap a planet to explore.</span></p>
-      </div>
-      <div class="orbits" id="orbits">
-        <div class="sun" aria-hidden="true"></div>
-        <canvas class="belt" id="belt" aria-hidden="true"></canvas>
-        <a class="orbiter" href="#intro" data-planet="mercury" data-section="Intro" data-about="Who I am and what I'm building."><span class="pl pl-mercury"></span><span class="pl-label"><b>Mercury</b>Intro</span></a>
-        <a class="orbiter" href="#mix" data-planet="venus" data-section="Who's listening" data-about="Pick client or musician and the page remixes around you."><span class="pl pl-venus"></span><span class="pl-label"><b>Venus</b>Who's listening</span></a>
-        <a class="orbiter" href="#uforiya" data-planet="earth" data-section="Uforiya" data-about="The workspace for unreleased music. Every version, stem and collaborator in one place."><span class="pl pl-earth"></span><span class="pl-label"><b>Earth</b>Uforiya</span></a>
-        <a class="orbiter" href="#events" data-planet="mars" data-section="Events" data-about="Main One Studios ran Camp 12 on Uforiya. 45+ people, one private session."><span class="pl pl-mars"></span><span class="pl-label"><b>Mars</b>Events</span></a>
-        <a class="orbiter" href="#sample-organizer" data-planet="jupiter" data-section="Sample Organizer" data-about="Free desktop app that clears duplicate samples out of drum kits. 41.3GB from one library."><span class="pl pl-jupiter"></span><span class="pl-label"><b>Jupiter</b>Sample Organizer</span></a>
-        <a class="orbiter" href="#about" data-planet="saturn" data-section="About" data-about="How a producer and audio tech ended up building software for musicians."><span class="pl pl-saturn"><i></i></span><span class="pl-label"><b>Saturn</b>About</span></a>
-        <a class="orbiter" href="#projects" data-planet="uranus" data-section="Early work" data-about="Revved Up, Fint and a currency converter. Where it started."><span class="pl pl-uranus"><i></i></span><span class="pl-label"><b>Uranus</b>Early work</span></a>
-        <a class="orbiter" href="#contact" data-planet="neptune" data-section="Contact" data-about="Building something or making music? Send a signal."><span class="pl pl-neptune"></span><span class="pl-label"><b>Neptune</b>Contact</span></a>
-      </div>
-      <div class="orbit-card" id="orbit-card" aria-live="polite" hidden>
-        <button class="oc-close" id="oc-close" type="button" aria-label="Close">×</button>
-        <p class="oc-meta"><span id="oc-planet"></span> · <span id="oc-freq"></span></p>
-        <h3 id="oc-title"></h3>
-        <p class="oc-about" id="oc-about"></p>
-        <a class="btn btn-primary" id="oc-go" href="#intro">Fly there</a>
+    <!-- THE MAP: a radar, every blip is a section of this page -->
+    <section class="radar-map" id="sun" aria-label="Map of this page">
+      <div class="wrap radar-wrap reveal">
+        <div class="radar-scope">
+          <span class="radar-sweep" aria-hidden="true"></span>
+          <span class="radar-core" aria-hidden="true"></span>
+          <a class="radar-blip" href="#intro" style="--a: 20deg; --r: 0.34; --d: 0s" aria-label="Intro" data-section="Intro" data-about="Who I am and what I'm building."></a>
+          <a class="radar-blip" href="#mix" style="--a: 65deg; --r: 0.62; --d: 0.3s" aria-label="Who's listening" data-section="Who's listening" data-about="Pick client or musician and the page remixes around you."></a>
+          <a class="radar-blip" href="#uforiya" style="--a: 110deg; --r: 0.48; --d: 0.6s" aria-label="Uforiya" data-section="Uforiya" data-about="The workspace for unreleased music. Every version, stem and collaborator in one place."></a>
+          <a class="radar-blip" href="#events" style="--a: 155deg; --r: 0.8; --d: 0.9s" aria-label="Events" data-section="Events" data-about="Main One Studios ran Camp 12 on Uforiya. 45+ people, one private session."></a>
+          <a class="radar-blip" href="#sample-organizer" style="--a: 200deg; --r: 0.56; --d: 1.2s" aria-label="Sample Organizer" data-section="Sample Organizer" data-about="Free desktop app that clears duplicate samples out of drum kits. 41.3GB from one library."></a>
+          <a class="radar-blip" href="#about" style="--a: 245deg; --r: 0.72; --d: 1.5s" aria-label="About" data-section="About" data-about="How a producer and audio tech ended up building software for musicians."></a>
+          <a class="radar-blip" href="#projects" style="--a: 290deg; --r: 0.42; --d: 1.8s" aria-label="Early work" data-section="Early work" data-about="Revved Up, Fint and a currency converter. Where it started."></a>
+          <a class="radar-blip" href="#contact" style="--a: 335deg; --r: 0.86; --d: 2.1s" aria-label="Contact" data-section="Contact" data-about="Building something or making music? Send a signal."></a>
+        </div>
+        <div class="radar-side">
+          <div>
+            <p class="eyebrow">// The map</p>
+            <p class="radar-hint">Every blip is a section. Pick one to explore.</p>
+          </div>
+          <div class="radar-list">
+            <a href="#intro"><span>01</span>Intro</a>
+            <a href="#mix"><span>02</span>Who's listening</a>
+            <a href="#uforiya"><span>03</span>Uforiya</a>
+            <a href="#events"><span>04</span>Events</a>
+            <a href="#sample-organizer"><span>05</span>Sample Organizer</a>
+            <a href="#about"><span>06</span>About</a>
+            <a href="#projects"><span>07</span>Early work</a>
+            <a href="#contact"><span>08</span>Contact</a>
+          </div>
+          <div class="radar-card" aria-live="polite">
+            <div>
+              <h3 id="rc-title">Uforiya</h3>
+              <p id="rc-about">The workspace for unreleased music. Every version, stem and collaborator in one place.</p>
+            </div>
+            <a class="btn btn-primary" id="rc-go" href="#uforiya">Fly there</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -422,9 +444,9 @@
           <h2>More about me</h2>
         </div>
         <div class="about-copy reveal">
-          <p class="lead">Before I was an audio software engineer, I was a producer and audio technician. I built websites for clients on the side and shipped a few apps of my own.</p>
+          <p class="lead">Before I was an audio software engineer, I was a producer and audio technician. I also freelanced building websites for clients and apps of my own.</p>
           <p>Music, audio and software kept pulling me in the same direction, and that's how I ended up building software for musicians. Uforiya is where that led.</p>
-          <p>Outside of music and code, I'm a huge soccer fan and I support Arsenal.</p>
+          <p>Outside of music tech, I'm a huge soccer fan and I support Arsenal. I'm also big on fashion. I believe in fashion feng shui: dress well and you attract good things and opportunities. There's no such thing as overdressing.</p>
           <a class="btn" href="#projects">See my early work</a>
         </div>
       </div>
@@ -514,10 +536,12 @@
     <span class="synth-tip">Play A to K</span>
   </div>
 
+  <script src="js/loader.js?v=1" defer></script>
   <script src="js/main.js?v=3" defer></script>
   <script src="js/stars.js?v=2" defer></script>
   <script src="js/dial.js?v=1" defer></script>
-  <script src="js/solar.js?v=15" defer></script>
+  <script src="js/radar.js?v=1" defer></script>
+  <script src="js/cursor.js?v=1" defer></script>
   <script src="js/mixer.js?v=2" defer></script>
   <script src="js/sample-demo.js?v=1" defer></script>
   <script src="js/synth.js?v=1" defer></script>
