@@ -736,3 +736,8 @@ footer a { color: var(--muted); }
   .intro-grid .cover-art { aspect-ratio: 16 / 10; height: auto; }
   .intro-grid .cover-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
 }
+
+/* phones: the three roles stay on one line, scaled to fit the screen */
+@media (max-width: 600px) {
+  .intro-role { white-space: nowrap; overflow: hidden; letter-spacing: 0.02em; font-size: min(13px, calc((100vw - 40px) / 38)); }
+}
