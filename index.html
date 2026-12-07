@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Turret+Road:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/glitch.css?v=6" />
-  <link rel="stylesheet" href="style.css?v=66" />
+  <link rel="stylesheet" href="style.css?v=67" />
   <script>document.documentElement.classList.add('js');try{if(!location.hash&&!sessionStorage.getItem('ufo-seen'))document.documentElement.classList.add('booting');}catch(e){}</script>
 </head>
 <body data-mix="all">
@@ -218,14 +218,18 @@
 
           <div class="shots camp-shots reveal">
             <div class="shot-tabs" role="tablist">
-              <button class="shot-tab" type="button" role="tab" aria-selected="true">Recap</button>
+              <button class="shot-tab" type="button" role="tab" aria-selected="true"><span class="tab-play" aria-hidden="true"></span>Recap</button>
               <button class="shot-tab" type="button" role="tab" aria-selected="false">Studio</button>
               <button class="shot-tab" type="button" role="tab" aria-selected="false">Poster</button>
               <button class="shot-tab" type="button" role="tab" aria-selected="false">Me</button>
             </div>
             <div class="shot-stage">
               <figure class="shot shot-video active">
-                <iframe src="https://www.youtube-nocookie.com/embed/5dsVKbbGlvg?rel=0&amp;playsinline=1" title="Uforiya at Main One Studios Camp 12 | Recap" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <a class="video-poster" href="https://www.youtube.com/watch?v=5dsVKbbGlvg" target="_blank" rel="noopener" data-yt="5dsVKbbGlvg" data-title="Uforiya at Main One Studios Camp 12 | Recap" aria-label="Play the Camp 12 recap, 1 minute 23 seconds">
+                  <img src="https://i.ytimg.com/vi/5dsVKbbGlvg/maxresdefault.jpg" alt="" loading="lazy" />
+                  <span class="vp-play" aria-hidden="true"></span>
+                  <span class="vp-time">1:23</span>
+                </a>
                 <figcaption><span>It opens with Main One Studios putting the Uforiya poster on their wall.</span><a href="https://www.instagram.com/reel/DfP5s0byCa0/" target="_blank" rel="noopener">Watch on Instagram ↗</a></figcaption>
               </figure>
               <figure class="shot">
@@ -409,7 +413,7 @@
   </div>
 
   <script src="js/loader.js?v=1" defer></script>
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=4" defer></script>
   <script src="js/stars.js?v=2" defer></script>
   <script src="js/dial.js?v=2" defer></script>
   <script src="js/cursor.js?v=1" defer></script>
