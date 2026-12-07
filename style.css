@@ -780,3 +780,11 @@ footer a { color: var(--muted); }
 
 /* camp 12 recap: play mark on the tab */
 .tab-play { display: inline-block; width: 0; height: 0; margin-right: 8px; border-style: solid; border-width: 4px 0 4px 7px; border-color: transparent transparent transparent currentColor; }
+
+/* vision: one story, tools and community together */
+.comm-copy { max-width: 80ch; }
+.comm-copy p:not(.lead) { color: var(--soft); margin: 0; }
+.comm-links { margin-top: 32px; }
+
+/* vision: buttons stack on phones */
+@media (max-width: 600px) { .comm-links { flex-direction: column; align-items: stretch; } .comm-links .btn { justify-content: center; } }
