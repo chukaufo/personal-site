@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Turret+Road:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/glitch.css?v=6" />
-  <link rel="stylesheet" href="style.css?v=62" />
+  <link rel="stylesheet" href="style.css?v=66" />
   <script>document.documentElement.classList.add('js');try{if(!location.hash&&!sessionStorage.getItem('ufo-seen'))document.documentElement.classList.add('booting');}catch(e){}</script>
 </head>
 <body data-mix="all">
@@ -95,7 +95,7 @@
             <p class="eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align: -1px; margin-right: 6px"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>Toronto, Ontario</p>
             <p class="intro-role"><a href="#uforiya">Audio software engineer</a> · <a href="#av">Audio technician</a> · <a href="https://on.soundcloud.com/dlRFg4LyH4UCnoNi9x" target="_blank" rel="noopener">Music producer</a></p>
             <p class="intro-lede">I'm <strong>Chuka Uwefoh</strong>, and I'm building <a href="#uforiya">Uforiya</a>: a community that gives music creators, especially upcoming ones, access to the people and tools they need to grow.</p>
-            <p class="intro-lede">It starts as a collaboration platform for unreleased music. Every version of a song, every part like the vocals or drums, and everyone who worked on it stay together in one place. At <a href="#events">Main One Studios' 12th music camp</a>, 45+ artists, producers and engineers put everything they made into one shared project on Uforiya.</p>
+            <p class="intro-lede">It starts as a collaboration platform for unreleased music. About 50 artists, producers and engineers pulled up to <a href="#events">Main One Studios' 12th music camp</a> and put everything they made into one shared project on Uforiya.</p>
             <p class="intro-lede">I'm also building tools for producers, starting with the free <a href="#sample-organizer">Sample Organizer</a>, which clears duplicate samples out of your library. Outside of Uforiya, I make beats under the name <a href="https://on.soundcloud.com/dlRFg4LyH4UCnoNi9x" target="_blank" rel="noopener"><strong>c²o</strong></a>, and I've worked as an <a href="#av">A/V technician</a>, setting up and operating audio equipment in 130+ rooms.</p>
             <div class="intro-cta">
               <a class="btn btn-primary" href="#contact">Let's talk</a>
@@ -132,14 +132,14 @@
             <h3>People</h3>
             <p>Rooms where creators meet and make music together.</p>
             <ul class="panel-list">
-              <li><b><a href="#events">Camp 12</a></b> 45+ artists, producers and engineers at Main One Studios, in one shared project</li>
+              <li><b><a href="#events">Camp 12</a></b> About 50 artists, producers and engineers at Main One Studios, in one shared project</li>
               <li><b>Studios and camps</b> Bringing Uforiya to more of them next</li>
-              <li><b>The community</b> Open to every creator, especially the ones just starting out</li>
+              <li><b><a href="https://discord.gg/3xbkw37JE" target="_blank" rel="noopener">The community</a></b> Open to every creator, especially the ones just starting out</li>
             </ul>
           </div>
         </div>
         <div class="track-links reveal">
-          <a class="btn btn-primary" href="https://uforiya.space" target="_blank" rel="noopener">Join Uforiya</a>
+          <a class="btn btn-primary" href="https://discord.gg/3xbkw37JE" target="_blank" rel="noopener">Join the community</a>
           <a class="btn" href="#contact">Bring Uforiya to your studio</a>
         </div>
       </div>
@@ -156,19 +156,13 @@
             <h2>Uforiya</h2>
             <p>Every track. Every version. Every collaborator. Nothing lost.</p>
           </div>
-          <div class="tr-tags"><span class="tag live">Open beta</span><span class="tag">40+ users</span></div>
+          <div class="tr-tags"><span class="tag live">Open beta</span></div>
           <a class="tr-link" href="https://uforiya.com" target="_blank" rel="noopener">uforiya.com ↗</a>
         </div>
 
         <div class="track-body">
           <div class="track-text reveal">
-            <p class="lead">A collaboration workspace for songs that haven't come out yet. Before a song is released it goes through many versions, and each version is made of separate parts like the vocals, drums and bass. Uforiya keeps every version, every part and everyone who worked on it in one place, rather than scattered across text messages, cloud drives and folders full of files named <em>final_v3_REALFINAL</em>.</p>
-            <p>Everyone working on a song can use it from anywhere, and leave comments tied to the exact second they're talking about.</p>
-            <p>I built it foundation first, and wrote an article on the technical decisions behind it. Give it a read.</p>
-            <div class="track-links">
-              <a class="btn btn-primary" href="https://uforiya.space" target="_blank" rel="noopener">Try the beta</a>
-              <a class="btn" href="https://blog.chukaufo.xyz/foundation-first/" target="_blank" rel="noopener">Read: Foundation First</a>
-            </div>
+            <p class="lead">Cloud storage built for making music together. Every version, stem and collaborator stays attached to the song it belongs to, and an artist, producer or even a studio can run a whole session from one join link.</p>
           </div>
 
           <div class="shots reveal">
@@ -189,39 +183,11 @@
               </figure>
             </div>
           </div>
+          <div class="track-links">
+            <a class="btn btn-primary" href="https://uforiya.space" target="_blank" rel="noopener">Try the beta</a>
+          </div>
         </div>
 
-        <div class="versions reveal">
-          <div class="versions-head"><h3>Version history</h3><span>Features, and the problems they fix</span></div>
-          <details class="version">
-            <summary><span class="v-num">v1</span><span class="v-name">Every version kept</span><span class="v-tag">messy files</span><span class="v-chev" aria-hidden="true"></span></summary>
-            <div class="v-notes"><p><b>The fix:</b> New versions of a song stack in one place instead of piling up as separate files like final_v3_REALFINAL. Nothing gets overwritten, and the song's owner picks which version is the current one.</p></div>
-          </details>
-          <details class="version">
-            <summary><span class="v-num">v2</span><span class="v-name">Feedback on the second</span><span class="v-tag">vague notes</span><span class="v-chev" aria-hidden="true"></span></summary>
-            <div class="v-notes"><p><b>The fix:</b> Comments pin to the exact moment in the song, so "the part near the middle" becomes 1:42.</p></div>
-          </details>
-          <details class="version">
-            <summary><span class="v-num">v3</span><span class="v-name">Roles and credits</span><span class="v-tag">lost credits</span><span class="v-chev" aria-hidden="true"></span></summary>
-            <div class="v-notes"><p><b>The fix:</b> Invite people by username or email and give each one a role, like collaborator or listener. Whoever made something keeps the credit for it.</p></div>
-          </details>
-          <details class="version">
-            <summary><span class="v-num">v4</span><span class="v-name">Parts on every version</span><span class="v-tag">scattered files</span><span class="v-chev" aria-hidden="true"></span></summary>
-            <div class="v-notes"><p><b>The fix:</b> The separate parts of a song, like the vocals or drums (called stems), stay attached to the version they belong to. Only the people working on the song can see them.</p></div>
-          </details>
-          <details class="version">
-            <summary><span class="v-num">v5</span><span class="v-name">Share links</span><span class="v-tag">files in texts</span><span class="v-chev" aria-hidden="true"></span></summary>
-            <div class="v-notes"><p><b>The fix:</b> One link to a single song or a whole project, instead of sending files back and forth. Private music stays private.</p></div>
-          </details>
-          <details class="version">
-            <summary><span class="v-num">v6</span><span class="v-name">Free audio tools</span><span class="v-tag">quick fixes</span><span class="v-chev" aria-hidden="true"></span></summary>
-            <div class="v-notes"><p><b>The fix:</b> Quick edits right in the browser, like cutting a song shorter, fading it in or out, changing its speed or pitch, or converting it to another file type. No music software needed, and four of them work without an account.</p></div>
-          </details>
-          <details class="version">
-            <summary><span class="v-num">v7</span><span class="v-name">Private sessions</span><span class="v-tag">session chaos</span><span class="v-chev" aria-hidden="true"></span></summary>
-            <div class="v-notes"><p><b>The fix:</b> At a camp or a big studio session, lots of people make music at once and the files end up everywhere. A private session gives everyone one shared place to upload, each song stays credited to whoever made it, and whoever runs the private session covers the storage.</p></div>
-          </details>
-        </div>
       </div>
     </section>
 
@@ -234,27 +200,20 @@
           <img class="tr-art tr-art--light" src="images/m1logo-256.png" alt="" />
           <div class="tr-title">
             <h2>Camp 12</h2>
-            <p>Two days. 45+ artists, producers and engineers. One private session.</p>
+            <p>The first camp to run on Uforiya.</p>
           </div>
           <div class="tr-tags"><span class="tag live">Oct 2026</span><span class="tag">Main One Studios</span></div>
         </div>
 
         <div class="stats reveal">
-          <div class="stat"><span class="stat-num" data-count="45" data-suffix="+">45+</span><span class="stat-label">Artists, producers and engineers</span></div>
-          <div class="stat"><span class="stat-num" data-count="21">21</span><span class="stat-label">Became Uforiya users</span></div>
+          <div class="stat"><span class="stat-num">~50</span><span class="stat-label">Artists, producers and engineers</span></div>
           <div class="stat"><span class="stat-num" data-count="2">2</span><span class="stat-label">Days</span></div>
-          <div class="stat"><span class="stat-num" data-count="1">1</span><span class="stat-label">Private session</span></div>
+          <div class="stat"><span class="stat-num" data-count="1">1</span><span class="stat-label">Shared project</span></div>
         </div>
 
         <div class="track-body">
           <div class="track-text reveal">
-            <p class="lead">Main One Studios used Uforiya as the home for the music made at their 12th camp, where artists, producers and engineers spent two days making new songs together. Members uploaded their work straight into one shared Camp 12 project.</p>
-            <p>A lot of music gets made at a camp, and with so many sessions happening at once, people don't always get to hear every song they worked on. Everyone at the camp scanned one QR code and joined the same <a href="https://www.uforiya.com/#private-sessions" target="_blank" rel="noopener">private session</a>.</p>
-            <p>Every member could hear everything made at the camp, including their own work. Credits stayed with whoever made each track, and nothing leaked.</p>
-            <p>21 attendees became Uforiya users.</p>
-            <div class="track-links">
-              <a class="btn btn-primary" href="#contact">Running a camp? Let's talk</a>
-            </div>
+            <p class="lead">Camp 12 ran across two days of rotating sessions, with more files changing hands than anyone could keep track of. Usually that music ends up scattered across AirDrops, Drive links and group chats. This time everyone scanned one QR code, and all of it lived on Uforiya.</p>
           </div>
 
           <div class="shots camp-shots reveal">
@@ -280,6 +239,9 @@
               </figure>
             </div>
           </div>
+          <div class="track-links">
+            <a class="btn btn-primary" href="#contact">Running a camp? Let's talk</a>
+          </div>
         </div>
       </div>
     </section>
@@ -299,14 +261,8 @@
           <a class="tr-link" href="https://uforiya.com/sample-organizer/" target="_blank" rel="noopener">Download ↗</a>
         </div>
 
-        <p class="lead reveal so-lead">Producers build songs from short sound clips called samples, and buy them in packs called kits. Over time the same samples end up in five folders under five different names. Sample Organizer finds every exact copy and clears them in one click, while one copy of each sample always stays. It runs fully on your computer and never uploads anything. An RIAA Gold-certified producer used it on his library and cleared 38GB of duplicates.</p>
+        <p class="lead reveal so-lead">Producers end up with the same samples in five folders under five names. Sample Organizer finds every exact copy and clears it, keeping one of each. An RIAA Gold-certified producer cleared 38GB with it.</p>
 
-        <div class="stats reveal">
-          <div class="stat"><span class="stat-num" data-count="41.3" data-dec="1" data-suffix="GB">41.3GB</span><span class="stat-label">Reclaimable from a 45.4GB demo library</span></div>
-          <div class="stat"><span class="stat-num" data-count="43921">43,921</span><span class="stat-label">Duplicate files found</span></div>
-          <div class="stat"><span class="stat-num" data-count="4249">4,249</span><span class="stat-label">Duplicate groups</span></div>
-          <div class="stat"><span class="stat-num" data-count="48170">48,170</span><span class="stat-label">Files scanned</span></div>
-        </div>
 
         <div class="so-wrap">
           <div class="so-demo reveal" id="so-demo">
@@ -325,7 +281,6 @@
 
           <div class="so-side reveal">
             <h3>How it stays safe</h3>
-            <p>Deleting the wrong sample from someone's library is the one mistake this app can't make, so safety lives in the engine, not just the screen.</p>
             <ul class="check-list">
               <li>Exact byte-for-byte matching, no guessing</li>
               <li>One copy of every group always survives</li>
@@ -333,8 +288,6 @@
               <li>Removals go to quarantine, one click puts them back</li>
               <li>Permanent delete is a separate, deliberate step</li>
             </ul>
-            <h3>How it's built</h3>
-            <p>An Electron desktop app. I also built near-duplicate detection with MFCC audio fingerprints, then turned it off: it flagged samples that sounded alike but weren't the same. Exact matches only means it never removes something you wanted.</p>
             <div class="track-links">
               <a class="btn btn-primary" href="https://uforiya.com/sample-organizer/" target="_blank" rel="noopener">Get it free</a>
               <a class="btn" href="https://github.com/chukaufo/uforiya-sample-organizer" target="_blank" rel="noopener">Source on GitHub</a>
@@ -387,6 +340,7 @@
           <p class="sh-meta"><span data-time>00:00</span> · About</p>
           <h2>More about me</h2>
         </div>
+        <div class="about-grid">
         <div class="about-copy reveal">
           <p class="lead">I started making beats in high school and still produce as <strong>c²o</strong>. Along the way, I've learned a lot from the people and studios I've worked with on music.</p>
           <div class="track-links">
@@ -395,7 +349,9 @@
             <a class="btn" href="https://traktrain.com/c20shawty" target="_blank" rel="noopener">Traktrain ↗</a>
           </div>
           <p>I picked up software at university, worked as an A/V technician, and used to freelance building websites. Music, audio and software kept pulling me in the same direction, and now Uforiya is my main focus.</p>
-          <p>Outside of music tech, I'm a huge soccer fan and I support Arsenal. I'm also big on fashion. I believe in fashion feng shui: dress well and you attract good things and opportunities. There's no such thing as overdressing.</p>
+          <p>Outside of music tech, I'm a huge soccer fan and I support Arsenal. I'm also big on fashion. I believe in fashion feng shui: dress well and you attract good things and opportunities. There's no such thing as overdressing. I also love being in nature. A walk through a park or along the water is how I reset, reflect and come up with my best ideas. It's like a form of meditation for me.</p>
+        </div>
+          <figure class="about-photo reveal"><img src="images/chukapier-web.jpg" alt="Chuka Uwefoh by the water at sunset" loading="lazy" /></figure>
         </div>
       </div>
     </section>
@@ -418,10 +374,11 @@
             <a class="btn btn-primary" href="mailto:chuka@uforiya.com?subject=Event%20audio">Book event audio</a>
           </div>
         </div>
-        <p class="paths-note">Making music? <a href="https://uforiya.space" target="_blank" rel="noopener">Join Uforiya</a>, it's free to start.</p>
+        <p class="paths-note">Making music? <a href="https://discord.gg/3xbkw37JE" target="_blank" rel="noopener">Join the community</a> on Discord.</p>
         <a class="contact-email" href="mailto:chuka@uforiya.com">chuka@uforiya.com</a>
         <div class="contact-links">
           <a href="https://uforiya.com" target="_blank" rel="noopener">Uforiya</a>
+          <a href="https://discord.gg/3xbkw37JE" target="_blank" rel="noopener">Discord</a>
           <a href="https://www.instagram.com/chukaufo/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://x.com/chukaufo" target="_blank" rel="noopener">Twitter (X)</a>
           <a href="https://on.soundcloud.com/dlRFg4LyH4UCnoNi9x" target="_blank" rel="noopener">SoundCloud</a>
