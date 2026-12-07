@@ -769,9 +769,6 @@ footer a { color: var(--muted); }
 #uforiya .track-text, #events .track-text { max-width: 80ch; }
 #events .camp-shots .shot:not(.shot-video) { aspect-ratio: 16 / 9; }
 
-/* camp 12: three stats */
-#events .stats { grid-template-columns: repeat(3, 1fr); }
-
 /* about: text beside the photo, shown as cropped */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 56px; align-items: start; }
 .about-photo { margin: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px -20px rgba(123, 95, 245, 0.45); }
