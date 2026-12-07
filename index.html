@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Turret+Road:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/glitch.css?v=6" />
-  <link rel="stylesheet" href="style.css?v=56" />
+  <link rel="stylesheet" href="style.css?v=57" />
   <script>document.documentElement.classList.add('js');try{if(!location.hash&&!sessionStorage.getItem('ufo-seen'))document.documentElement.classList.add('booting');}catch(e){}</script>
 </head>
 <body data-mix="all">
@@ -60,12 +60,11 @@
     </div>
     <div class="nav-links">
       <a href="#intro" class="nav-hide"><span class="nl-name">Intro</span></a>
-      <a href="#mix" class="nav-hide"><span class="nl-name">Who's listening</span></a>
       <a href="#uforiya"><span class="nl-name">Uforiya</span></a>
       <a href="#events"><span class="nl-name">Events</span></a>
-      <a href="#sample-organizer"><span class="nl-name">Sample Organizer</span></a>
-      <a href="#av"><span class="nl-name">A/V</span></a>
-      <a href="#about"><span class="nl-name">About</span></a>
+      <a href="#sample-organizer" class="nav-hide"><span class="nl-name">Sample Organizer</span></a>
+      <a href="#av" class="nav-hide"><span class="nl-name">A/V</span></a>
+      <a href="#about" class="nav-hide"><span class="nl-name">About</span></a>
       <a href="#contact"><span class="nl-name">Contact</span></a>
     </div>
     <div class="transport">
@@ -93,10 +92,10 @@
         <div class="intro-grid">
           <div class="intro-copy reveal">
             <p class="eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align: -1px; margin-right: 6px"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>Toronto, Ontario</p>
-            <p class="intro-role">Audio software engineer · Audio technician · Music producer</p>
-            <p class="intro-lede">I'm <strong>Chuka Uwefoh</strong>, and I'm currently building <a href="#uforiya">Uforiya</a>.</p>
-            <p class="intro-lede">It starts as a home for songs that haven't come out yet. Every version of a song, every separate part like the vocals or drums, and everyone who worked on it stay together in one place, rather than scattered across text messages and cloud drives. Main One Studios, a recording studio, used it to hold all the music made at <a href="#events">their 12th music camp</a>.</p>
-            <p class="intro-lede">From there it grows into more tools for music makers, like the <a href="#sample-organizer">Sample Organizer</a>, a free desktop app that finds duplicate sound files in a producer's library and clears them out, so they spend less time digging through folders and more time making music. I'm also an <a href="#av">A/V technician</a> who's set up audio equipment across 130+ rooms.</p>
+            <p class="intro-role"><a href="#uforiya">Audio software engineer</a> · <a href="#av">Audio technician</a> · <a href="https://on.soundcloud.com/dlRFg4LyH4UCnoNi9x" target="_blank" rel="noopener">Music producer</a></p>
+            <p class="intro-lede">I'm <strong>Chuka Uwefoh</strong>, and I'm building <a href="#uforiya">Uforiya</a>: a community that gives music creators, especially upcoming ones, access to the people and tools they need to grow.</p>
+            <p class="intro-lede">It starts as a collaboration platform for unreleased music. Every version of a song, every part like the vocals or drums, and everyone who worked on it stay together in one place. At <a href="#events">Main One Studios' 12th music camp</a>, 45+ artists, producers and engineers put everything they made into one shared project on Uforiya.</p>
+            <p class="intro-lede">I'm also building tools for producers, starting with the free <a href="#sample-organizer">Sample Organizer</a>, which clears duplicate samples out of your library. Outside of Uforiya, I make beats under the name <a href="https://on.soundcloud.com/dlRFg4LyH4UCnoNi9x" target="_blank" rel="noopener"><strong>c²o</strong></a>, and I've worked as an <a href="#av">A/V technician</a>, setting up and operating audio equipment in 130+ rooms.</p>
             <div class="intro-cta">
               <a class="btn btn-primary" href="#contact">Book a session</a>
             </div>
@@ -108,74 +107,6 @@
 
       </div>
     </header>
-
-    <!-- MIXER -->
-    <section class="section mixer-section" id="mix" data-marker="Mix" data-stems="all">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="sh-meta"><span data-time>00:00</span> · Mixer</p>
-          <h2>Who's listening?</h2>
-          <p class="section-sub">Solo a channel and the page remixes itself around what you came for.</p>
-        </div>
-
-        <div class="mixer reveal" role="group" aria-label="Choose what to focus on">
-          <button class="channel" type="button" data-solo="client" aria-pressed="false">
-            <span class="ch-top"><span class="ch-num">CH 1</span><span class="ch-solo">S</span></span>
-            <span class="ch-strip" aria-hidden="true"><span class="ch-meter"><i></i><i></i></span><span class="ch-fader"></span></span>
-            <span class="ch-name">Client</span>
-            <span class="ch-desc">What I build, how I work</span>
-          </button>
-          <button class="channel" type="button" data-solo="musician" aria-pressed="false">
-            <span class="ch-top"><span class="ch-num">CH 2</span><span class="ch-solo">S</span></span>
-            <span class="ch-strip" aria-hidden="true"><span class="ch-meter"><i></i><i></i></span><span class="ch-fader"></span></span>
-            <span class="ch-name">Musician</span>
-            <span class="ch-desc">Tools you can use today</span>
-          </button>
-          <button class="channel channel-master" type="button" data-solo="all" aria-pressed="true">
-            <span class="ch-top"><span class="ch-num">MASTER</span><span class="ch-solo">ALL</span></span>
-            <span class="ch-strip" aria-hidden="true"><span class="ch-meter"><i></i><i></i></span><span class="ch-fader"></span></span>
-            <span class="ch-name">Full mix</span>
-            <span class="ch-desc">Everything, as recorded</span>
-          </button>
-        </div>
-
-        <div class="solo-panel" data-panel="client" hidden>
-          <div>
-            <p class="eyebrow">// CH 1 · Client</p>
-            <h3>Building something?</h3>
-            <p>Need a tool for your studio, label or artists? I build audio and music software end to end, from processing and analysis to the app people use every day. Main One Studios ran a camp on Uforiya, and I'm open to working with more studios, camps and labels.</p>
-            <div class="panel-actions">
-              <a class="btn btn-primary" href="#contact">Book a session</a>
-              <a class="btn" href="#uforiya">See Uforiya</a>
-            </div>
-          </div>
-          <ul class="panel-list">
-            <li><b>Audio and music software</b> Processing, analysis, players, large uploads</li>
-            <li><b>Products for studios and labels</b> Accounts, roles, payments, file storage</li>
-            <li><b>Audio hardware</b> Set up and maintained audio equipment across 130+ rooms</li>
-            <li><b>Desktop</b> Electron apps that run fully offline</li>
-            <li><b>Before audio</b> Freelanced building websites</li>
-          </ul>
-        </div>
-
-        <div class="solo-panel" data-panel="musician" hidden>
-          <div>
-            <p class="eyebrow">// CH 2 · Musician</p>
-            <h3>Free to use, today</h3>
-            <p>Everything here was built for producers, artists, writers and engineers. Most of it costs nothing to start.</p>
-            <div class="panel-actions">
-              <a class="btn btn-primary" href="https://uforiya.space" target="_blank" rel="noopener">Try Uforiya</a>
-              <a class="btn" href="https://uforiya.com/sample-organizer/" target="_blank" rel="noopener">Get Sample Organizer</a>
-            </div>
-          </div>
-          <ul class="panel-list">
-            <li><b>Uforiya</b> Every version, stem and collaborator on a track in one place. Free to start.</li>
-            <li><b>Sample Organizer</b> Clears duplicate samples out of your kits. Free, Windows.</li>
-            <li><b>Audio tools</b> Trim, fade, convert and compress in the browser, no account. <a href="https://uforiya.space/tools" target="_blank" rel="noopener">uforiya.space/tools</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
     <!-- TRACK 01 -->
     <section class="section track" id="uforiya" data-marker="Uforiya" data-stems="client musician">
@@ -256,7 +187,7 @@
         </div>
         <div class="uf-next reveal">
           <h3>Where Uforiya is going</h3>
-          <p class="lead">Uforiya is more than an app. I'm building a set of tools musicians actually use, from the first idea to the finished song.</p>
+          <p class="lead">Uforiya is more than an app. I'm building a community for music creators, especially upcoming ones, that gives them access to the people and tools that help them on their journey.</p>
           <p>Right now that means getting Uforiya into the best studios, and working with any studio, organization or person running recording camps. If you run a studio or a camp and want one place for all the music and who made it, let's talk.</p>
           <a class="btn btn-primary" href="#contact">Bring Uforiya to your studio</a>
         </div>
@@ -272,7 +203,7 @@
           <img class="tr-art tr-art--light" src="images/m1logo-256.png" alt="" />
           <div class="tr-title">
             <h2>Camp 12</h2>
-            <p>Two days. About 50 artists, producers and engineers. One private session.</p>
+            <p>Two days. 45+ artists, producers and engineers. One private session.</p>
           </div>
           <div class="tr-tags"><span class="tag live">Oct 2026</span><span class="tag">Main One Studios</span></div>
         </div>
@@ -426,50 +357,9 @@
           <h2>More about me</h2>
         </div>
         <div class="about-copy reveal">
-          <p class="lead">Before I was an audio software engineer, I was a producer and audio technician. I also freelanced building websites for clients and apps of my own.</p>
+          <p class="lead">I started making beats in high school and still produce as c²o. I picked up software at university, then spent my final year setting up audio across 130+ rooms. I also used to freelance building websites.</p>
           <p>Music, audio and software kept pulling me in the same direction, and that's how I ended up building software for musicians. Uforiya is where that led.</p>
           <p>Outside of music tech, I'm a huge soccer fan and I support Arsenal. I'm also big on fashion. I believe in fashion feng shui: dress well and you attract good things and opportunities. There's no such thing as overdressing.</p>
-        </div>
-        <div class="early-work reveal" id="projects">
-          <h3 class="early-head">Early work <span>Before audio software. Where it started.</span></h3>
-          <div class="crate">
-            <a class="record" href="https://revved-up.skhs.queensu.ca/" target="_blank" rel="noopener">
-              <div class="sleeve-wrap">
-                <div class="vinyl" aria-hidden="true"></div>
-                <div class="sleeve sleeve--logo"><img src="images/logos/RevvedUp-Badge.png" alt="Revved Up logo" loading="lazy" /></div>
-              </div>
-              <div class="record-info">
-                <span class="r-side">01</span>
-                <h3>Revved Up</h3>
-                <p class="r-stack">Node.js · TypeScript · Azure</p>
-                <p><span class="r-long">Fitness management platform for people with disabilities that replaced a paper-based trainer process. 70+ users. Honourable Mention, Queen's Creative Computing Showcase 2026.</span><span class="r-short">Fitness platform for people with disabilities · 70+ users · Honourable Mention</span></p>
-              </div>
-            </a>
-            <a class="record" href="https://apps.apple.com/us/app/fint/id6775697441" target="_blank" rel="noopener">
-              <div class="sleeve-wrap">
-                <div class="vinyl" aria-hidden="true"></div>
-                <div class="sleeve"><img src="images/fint/fint%20promo.png" alt="Fint finance tracker promo" loading="lazy" /></div>
-              </div>
-              <div class="record-info">
-                <span class="r-side">02</span>
-                <h3>Fint</h3>
-                <p class="r-stack">Swift · SwiftUI · CloudKit</p>
-                <p><span class="r-long">Privacy-first iOS and iPadOS finance tracker with receipt scanning, on-device storage and iCloud sync. Live on the App Store.</span><span class="r-short">Live on the App Store</span></p>
-              </div>
-            </a>
-            <a class="record" href="https://uforyc.github.io/online-currency-converter/" target="_blank" rel="noopener">
-              <div class="sleeve-wrap">
-                <div class="vinyl" aria-hidden="true"></div>
-                <div class="sleeve sleeve--logo"><img src="images/logos/onlineconverterlogo.PNG" alt="Currency Converter logo" loading="lazy" /></div>
-              </div>
-              <div class="record-info">
-                <span class="r-side">03</span>
-                <h3>Currency Converter</h3>
-                <p class="r-stack">JavaScript · REST API</p>
-                <p><span class="r-long">A desktop-only Java app rebuilt as a responsive web tool with live exchange rates.</span><span class="r-short">Live exchange rates</span></p>
-              </div>
-            </a>
-          </div>
         </div>
       </div>
     </section>
@@ -486,6 +376,9 @@
           <a href="https://github.com/chukaufo" target="_blank" rel="noopener">GitHub</a>
           <a href="https://x.com/chukaufo" target="_blank" rel="noopener">Twitter (X)</a>
           <a href="https://www.instagram.com/chukaufo/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://on.soundcloud.com/dlRFg4LyH4UCnoNi9x" target="_blank" rel="noopener">SoundCloud</a>
+          <a href="https://www.beatstars.com/c20shawty" target="_blank" rel="noopener">BeatStars</a>
+          <a href="https://traktrain.com/c20shawty" target="_blank" rel="noopener">Traktrain</a>
           <a href="https://uforiya.com" target="_blank" rel="noopener">Uforiya</a>
           <a href="https://blog.chukaufo.xyz/" target="_blank" rel="noopener">Blog</a>
         </div>
@@ -514,7 +407,6 @@
   <script src="js/stars.js?v=2" defer></script>
   <script src="js/dial.js?v=2" defer></script>
   <script src="js/cursor.js?v=1" defer></script>
-  <script src="js/mixer.js?v=2" defer></script>
   <script src="js/sample-demo.js?v=1" defer></script>
   <script src="js/synth.js?v=1" defer></script>
 </body>

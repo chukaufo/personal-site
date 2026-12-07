@@ -735,3 +735,6 @@ footer a { color: var(--muted); }
   .r-short { display: inline; }
   .record:hover .vinyl, .record:focus-visible .vinyl { transform: translateX(18%) rotate(140deg); }
 }
+
+/* producer link in the role line */
+.intro-role a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
