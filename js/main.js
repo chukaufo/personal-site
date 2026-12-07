@@ -131,38 +131,11 @@
     });
   }
 
-  // recap video: poster first, the real player loads on click
+  // recap video: leaving the tab reloads the embed, which stops playback
   function resetVideo(shot) {
-    const live = shot.querySelector('iframe.yt-live');
-    const poster = shot.querySelector('.video-poster');
-    if (live && poster) { live.remove(); poster.hidden = false; }
+    const f = shot.querySelector('iframe');
+    if (f) f.src = f.src;
   }
-  document.querySelectorAll('.video-poster').forEach(function (poster) {
-    const img = poster.querySelector('img');
-    if (img) {
-      // maxresdefault can be missing; YouTube then serves a 120px placeholder
-      const fix = function () {
-        if (img.naturalWidth <= 120 && img.src.indexOf('maxresdefault') > -1) img.src = img.src.replace('maxresdefault', 'hqdefault');
-      };
-      img.addEventListener('load', fix);
-      img.addEventListener('error', fix);
-      if (img.complete && img.naturalWidth > 0) fix();
-    }
-    poster.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      const f = document.createElement('iframe');
-      f.className = 'yt-live';
-      f.src = 'https://www.youtube-nocookie.com/embed/' + poster.dataset.yt + '?rel=0&playsinline=1&autoplay=1';
-      f.title = poster.dataset.title || 'Video';
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.allowFullscreen = true;
-      poster.hidden = true;
-      poster.after(f);
-      f.focus();
-    });
-  });
 
   // screenshot tabs
   document.querySelectorAll('.shots').forEach(function (box) {
@@ -171,7 +144,7 @@
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () {
         tabs.forEach(function (t, j) { t.setAttribute('aria-selected', String(i === j)); });
-        shots.forEach(function (s, j) { s.classList.toggle('active', i === j); if (i !== j) resetVideo(s); });
+        shots.forEach(function (s, j) { if (i !== j && s.classList.contains('active')) resetVideo(s); s.classList.toggle('active', i === j); });
       });
     });
   });
