@@ -806,3 +806,10 @@ footer a { color: var(--muted); }
   .about-copy .track-links { flex-wrap: nowrap; gap: 8px; }
   .about-copy .track-links .btn { flex: 1 1 0; min-width: 0; justify-content: center; padding: 11px 6px; font-size: 10px; letter-spacing: 0.04em; white-space: nowrap; }
 }
+
+/* track rows: tighter tags on phones so the link fits on the same row */
+@media (max-width: 600px) {
+  .tr-tags { gap: 6px; }
+  .tag { font-size: 10px; letter-spacing: 0.04em; padding: 5px 8px; }
+  .tr-tags .tr-link { margin-left: 6px; font-size: 11px; }
+}
