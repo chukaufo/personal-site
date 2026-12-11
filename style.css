@@ -793,6 +793,7 @@ footer a { color: var(--muted); }
 .vision-body { display: grid; gap: 32px; }
 .vision-body .lead { margin: 0; }
 .vision-body .comm-links { margin-top: 0; }
+.distro-logo { display: block; width: min(480px, 100%); height: auto; }
 
 /* about: photo above the text on smaller screens */
 @media (max-width: 980px) { .about-grid .about-photo { order: -1; } }
