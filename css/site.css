@@ -130,7 +130,15 @@ h2 + .two { margin-top: 44px; }
   .top, .hero-foot { padding-left: 20px; padding-right: 20px; }
   .links { display: none; }
   .menu { display: block; }
-  .menu summary { min-height: 44px; display: flex; align-items: center; font-weight: 500; cursor: pointer; list-style: none; }
+  .top { flex-direction: row-reverse; }
+  /* two-line icon that turns into an X when open */
+  .menu summary { width: 44px; height: 44px; margin-right: -8px; padding: 0 8px; display: flex; flex-direction: column; justify-content: center; gap: 7px; cursor: pointer; list-style: none; }
+  .menu summary i { display: block; width: 28px; height: 2.5px; border-radius: 2px; background: #f4f1f7; transition: transform .2s, width .2s; }
+  .menu summary i + i { width: 19px; }
+  .menu[open] summary i { width: 28px; transform: translateY(4.75px) rotate(45deg); }
+  .menu[open] summary i + i { transform: translateY(-4.75px) rotate(-45deg); }
+  /* roles stay on one line */
+  .roles { flex-wrap: nowrap; justify-content: space-between; gap: 8px; font-size: min(17px, calc((100vw - 58px) / 26.8)); white-space: nowrap; }
   .menu summary::-webkit-details-marker { display: none; }
   .menu nav { position: absolute; top: 60px; left: 12px; right: 12px; display: grid; padding: 10px 20px; border-radius: 14px; background: #14111f; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
   .menu nav a { padding: 12px 0; font-size: 20px; }
@@ -144,5 +152,6 @@ h2 + .two { margin-top: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .menu summary i { transition: none; }
   .shot, .glitch::before, .glitch::after, .glitch span { animation: none; }
 }
